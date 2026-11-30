@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Vale — Survive the Ember Night</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud-top">
+    <div id="vitals">
+      <div class="bar-row"><span class="bar-label">❤ Health</span><div class="bar"><div id="hp-fill" class="fill hp"></div></div><span id="hp-num" class="bar-num">100</span></div>
+      <div class="bar-row"><span class="bar-label">🍖 Hunger</span><div class="bar"><div id="hunger-fill" class="fill hunger"></div></div><span id="hunger-num" class="bar-num">100</span></div>
+      <div class="bar-row"><span class="bar-label">⚡ Stamina</span><div class="bar"><div id="stam-fill" class="fill stam"></div></div><span id="stam-num" class="bar-num">100</span></div>
+    </div>
+    <div id="day-dial">
+      <div id="day-label">Day 1</div>
+      <div id="clock"><div id="sun-marker">☀</div><div id="moon-marker">☾</div></div>
+      <div id="time-label">Morning</div>
+    </div>
+    <div id="objective">
+      <div id="objective-title">🏕️ Survive 5 days</div>
+      <div id="objective-sub">Gather by day. Light a fire before dark.</div>
+    </div>
+  </div>
+
+  <div id="hotbar"></div>
+  <div id="toast"></div>
+  <div id="hint">WASD / Arrows — move &nbsp;·&nbsp; E — gather &nbsp;·&nbsp; Click — swing hatchet &nbsp;·&nbsp; 1–6 — use item &nbsp;·&nbsp; C — craft &nbsp;·&nbsp; Shift — sprint</div>
+
+  <div id="craft-panel" class="hidden">
+    <h2>🔨 Crafting — Emberfall Vale</h2>
+    <div id="craft-list"></div>
+    <div class="craft-foot">Press <b>C</b> or <b>Esc</b> to close · Campfires keep gloomwolves away and let you cook</div>
+  </div>
+
+  <div id="title-screen">
+    <h1>🔥 EMBERFALL VALE</h1>
+    <p class="tagline">A forager's survival tale — five days between the pines and the dark.</p>
+    <div class="howto">
+      <p>🌲 <b>Gather</b> wood, stone, fiber and berries by day.</p>
+      <p>🏕️ <b>Build</b> a campfire before nightfall — its light holds the gloomwolves back.</p>
+      <p>🍲 <b>Cook</b> meals at the fire. Eat before hunger eats you.</p>
+      <p>🐺 <b>Survive</b> 5 days. When the dawn of day 6 breaks, the vale is yours.</p>
+    </div>
+    <button id="start-btn">▶ &nbsp;Begin Day 1</button>
+    <p class="controls-line">WASD move · E gather · Click swing · 1–6 use · C craft · Shift sprint</p>
+  </div>
+
+  <div id="end-screen" class="hidden">
+    <h1 id="end-title"></h1>
+    <p id="end-text"></p>
+    <button id="again-btn">↻ &nbsp;Play again</button>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
