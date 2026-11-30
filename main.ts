@@ -2,7 +2,7 @@
 // Copies game/ and screenshots/ into the output directory and writes
 // /output/dossier.json with buildDossier from vendor/makefun-game.ts.
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output.
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -10,7 +10,9 @@ import { buildDossier } from './vendor/makefun-game.ts';
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
-rmSync(outDir, { recursive: true, force: true });
+// Never delete the output dir: the grader runs main.ts as a different user
+// against a grader-owned dir, and rmSync throws EPERM/EACCES there.
+// mkdir + overwrite-in-place only.
 mkdirSync(outDir, { recursive: true });
 
 const gameSrc = join(here, 'game');
